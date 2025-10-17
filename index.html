@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WEBSITE</title>
+  </head>
+  <!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WEBSITE</title>
+  </head>
+  <style>
+    * {
+      padding: 0;
+      margin: 0;
+      box-sizing: border-box;
+    }
+
+    h1 {
+      font-size: 3.5em;
+            color: #ff6b35;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            margin-bottom: 10px;
+            font-weight: 900;
+            letter-spacing: 2px;
+            margin: 40px 40px;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;;
+      background-image: url(AAAABa7TM8Ndnp_xjCduNYI4Ee3hIW_5fvLNaXusyWZyxpABJpyllp05a7nMsYBUQazw-MxLJ_vEXrMmuapS_4MlvZ_s7F56IGYnqNCS.jpg);
+      height: 100vh;
+      background-position: center;
+      background-size: cover;
+      background-attachment: fixed;
+      color: rgb(255, 122, 13);
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: -1;
+    }
+
+    ul {
+      list-style-type: none;
+      margin: 0;
+      padding: 0;
+      background-color: #333333;
+      display: flex;
+    }
+
+    ul li a {
+      display: block;
+      color: white;
+      padding: 14px 16px;
+      text-decoration: none;
+    }
+
+    ul li a:hover {
+      background-color: #111111;
+    }
+
+    #Tokoh {
+      background: rgba(26, 26, 46, 0.15);
+      backdrop-filter: blur(15px);
+      border: 2px solid rgba(189, 189, 189, 0.4);
+      padding: 40px;
+      border-radius: 15px;
+      margin-bottom: 20px;
+      animation: fadeIn 0.8s ease;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+    }
+
+    #Tokoh h2 {
+      font-size: 2.5em;
+      color: #ffffff;
+      margin-bottom: 30px;
+      text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.5);
+      border-bottom: 3px solid rgb(189, 189, 189, 0.4);
+      padding-bottom: 40px;
+      text-align: center;
+    }
+
+    .characters-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 25px;
+      margin-top: 20px;
+    }
+
+    .character-card {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+      transition: all 0.3s ease;
+      text-align: center;
+      cursor: pointer;
+      border: 2px solid white;
+      text-decoration: none;
+    }
+
+    .character-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.6);
+      border-color: rgba(255, 255, 255, 0.6);
+      background: rgba(255, 255, 255, 0.6);
+    }
+
+    .character-card img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+    }
+
+    .character-card:hover img {
+      transform: scale(1.08);
+    }
+
+    .character-info {
+      padding: 15px;
+      background: rgba(0, 0, 0, 0.3);
+    }
+
+    .character-info p {
+      font-size: 1.1em;
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .character-card:hover .character-info p {
+      color: rgba(0, 0, 0, 0.4);
+    }
+
+    .container1 {
+      max-width: 600px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+    }
+   
+    #sejarah {
+      background: rgba(26, 26, 46, 0.15);
+            backdrop-filter: blur(12px);
+            border: 2px solid rgba(255, 255, 255, 0.4);
+            padding: 60px 40px;
+            border-radius: 15px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            animation: slideUp 0.8s ease;
+            text-align: center;
+            width: 100%;
+    }
+
+    #sejarah h2 {
+      font-size: 2.8em;
+            color: #ffffff;
+            margin-bottom: 40px;
+            text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.5);
+            border-bottom: 3px solid #ffffff;
+            padding-bottom: 20px;
+            font-weight: 900;
+            letter-spacing: 1px;
+    }
+
+    #sejarah a {
+      display: inline-block;
+            background: rgba(189, 189, 189, 0.4);
+            color: white;
+            padding: 20px 50px;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 1.2em;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 20px rgba(255, 255, 255, 0.4);
+            border: 2px solid rgba(255, 255, 255, 0.6);
+            cursor: pointer;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+    }
+
+    #sejarah a:hover {
+      transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(255, 255, 255, 0.6);
+            background: rgba(189, 189, 189, 0.4);
+            color: #bfbfbf;
+    }
+
+    #story {
+      background: rgba(26, 26, 46, 0.15);
+      backdrop-filter: blur(12px);
+      border: 2px solid rgba(255, 255, 255, 0.4);
+      padding: 40px;
+      border-radius: 15px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+      animation: fadeIn 0.8s ease;
+    }
+
+    #story h2 {
+      font-size: 2.5em;
+      color: #ffffff;
+      margin-bottom: 30px;
+      text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.5);
+      border-bottom: 3px solid #ffffff;
+      padding-bottom: 15px;
+      text-align: center;
+    }
+
+    .story-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 25px;
+      margin-top: 20px;
+    }
+
+    .story-card {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(10px);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 15px rgba(255, 255, 255, 0.2);
+      transition: all 0.3s ease;
+      text-decoration: none;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      cursor: pointer;
+    }
+
+    .story-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 8px 25px rgba(255, 255, 255, 0.3);
+      border-color: rgba(255, 255, 255, 0.6);
+      background: rgba(255, 122, 13, 0.1);
+    }
+
+    .story-card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+      display: block;
+    }
+
+    .story-card:hover img {
+      transform: scale(1.08);
+    }
+
+    .story-title {
+      padding: 15px;
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 1.1em;
+      text-align: center;
+      background: rgba(0, 0, 0, 0.4);
+      transition: all 0.3s ease;
+    }
+
+    .story-card:hover .story-title {
+      color: #ffffff;
+      background: rgba(0, 0, 0, 0.6);
+    }
+
+    .container {
+            max-width: 600px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+    }
+
+    #series {
+            background: rgba(26, 26, 46, 0.15);
+            backdrop-filter: blur(12px);
+            border: 2px solid rgba(255, 255, 255, 0.4);
+            padding: 60px 40px;
+            border-radius: 15px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            animation: slideUp 0.8s ease;
+            text-align: center;
+            width: 100%;
+        }
+
+        #series h2 {
+            font-size: 2.8em;
+            color: #ffffff;
+            margin-bottom: 40px;
+            text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.5);
+            border-bottom: 3px solid #ffffff;
+            padding-bottom: 20px;
+            font-weight: 900;
+            letter-spacing: 1px;
+        }
+
+        #series a {
+            display: inline-block;
+            background: rgba(189, 189, 189, 0.4);
+            color: white;
+            padding: 20px 50px;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 1.2em;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 20px rgba(255, 255, 255, 0.4);
+            border: 2px solid rgba(255, 255, 255, 0.6);
+            cursor: pointer;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        #series a:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(255, 255, 255, 0.6);
+            background: rgba(189, 189, 189, 0.4);
+            color: #bfbfbf;
+        }
+
+        #series a:active {
+            transform: scale(0.98);
+        }
+
+        #series a::before {
+            content: '▶ ';
+            margin-right: 8px;
+        }
+
+        footer {
+          background: #000000;
+          color: white;
+          text-align: center;
+          padding: 2rem;
+          margin-top: 3rem;
+
+        }
+
+  </style>
+  <body>
+    <ul>
+      <li><a href="#Home">Home</a></li>
+      <li><a href="#Tokoh">Tokoh</a></li>
+      <li><a href="#sejarah">History</a></li>
+      <li><a href="#story">StoryLine</a></li>
+      <li><a href="#series">Series</a></li>
+    </ul>
+    <section id="Home">
+      <h1><center>HUNTER X HUNTER</center></h1>
+    </section>
+    <section id="Tokoh">
+      <h2>Tokoh Utama</h2>
+      <div class="characters-grid">
+        <a href="tokoh.html" class="character-card">
+          <img src="a63aa4003b24a6ce336bc82da1514827.jpg" alt="Gon Freecss" />
+          <div class="character-info">
+            <p>Gon Freecss</p>
+          </div>
+        </a>
+        <a href="tokohk.html" class="character-card">
+          <img src="7b09dc45dbfc0620f3905a5765e37f02.jpg" alt="Kilua Zoldyck" />
+          <div class="character-info">
+            <p>Killua Zoldyck</p>
+          </div>
+        </a>
+        <a href="tokohr.html" class="character-card">
+          <img src="f20c6b432d8700a35d846981b0bb9270.jpg" alt="Kurapika Kurta" />
+          <div class="character-info">
+            <p>Kurapika Kurta</p>
+          </div>
+        </a>
+        <a href="tokohl.html" class="character-card">
+          <img
+            src="HxH2011_EP145_Leorio_Portrait.png"
+            alt="Leorio Paradinight"
+          />
+          <div class="character-info">
+            <p>Leorio Paradinight</p>
+          </div>
+        </a>
+      </div>
+    </section>
+    <div class="container1">
+    <section id="sejarah">
+      <h2>Sejarah</h2>
+      <a href="sejarah.html">→Sejarah Hunter x Hunter</a>
+    </section>
+    </div>
+
+    <section id="story">
+      <h2>Alur Cerita</h2>
+      <div class="story-grid">
+        <a href="alurcerita.html" class="story-card">
+          <img src="Hunter_Exam_Poster.webp" />
+          <div class="story-title">Arc Ujian Hunter</div>
+        </a>
+        <a href="alurcerita2.html" class="story-card">
+          <img src="2011_Volume_9_Textless.png" width="370" height="250" />
+          <div class="story-title">Heaven Arena Arc</div>
+        </a>
+        <a href="alurcerita3.html" class="story-card">
+          <img src="Yorknew_City_arc.png" width="370" height="250" />
+          <div class="story-title">Yorknew City Arc</div>
+        </a>
+        <a href="alurcerita4.html" class="story-card">
+          <img src="GI_poster_2011.png" width="370" height="250" />
+          <div class="story-title">Greed Island Arc</div>
+        </a>
+        <a href="alurcerita5.html" class="story-card">
+          <img src="Chimera_ant_arc_poster.png" width="370" height="250" />
+          <div class="story-title">Chimera Ant Arc</div>
+        </a>
+        <a href="alurcerita6.html" class="story-card">
+          <img
+            src="13th_Hunter_Chairman_Election_arc_2011.png"
+            width="370"
+            height="250"
+          />
+          <div class="story-title">13th Hunter Chairman Election arc</div>
+        </a>
+        <a href="alurcerita7.html" class="story-card">
+          <img src="Hunter_x_Hunter_Succession_Contest_arc.png" />
+          <div class="story-title">Succession Contest arc</div>
+        </a>
+      </div>
+    </section>
+    <div class="container">
+    <section id="series">
+      <h2>Series Video</h2>
+      <p style="margin-bottom: 20px; color: #ffffff;">Tonton semua episode Hunter x Hunter di sini:</p>
+      <a
+        href="https://www.youtube.com/playlist?list=PLPanbgyToztYQo4C8qRLt4cN_MEjp-lRp"
+        >Tonton di Yutube</a>
+    </section>
+    </div>
+
+    <footer>
+      <p>&copy; 2025 HUNTER X HUNTER</p>
+    </footer>
+  </body>
+</html>
